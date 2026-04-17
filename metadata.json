@@ -1,0 +1,6 @@
+{
+  "name": "LUCKNAVI HOMES & PROPERTY",
+  "description": "Professional real estate advisors in Lucknow, specializing in residential plots, luxury villas, and premium commercial spaces.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": []
+}

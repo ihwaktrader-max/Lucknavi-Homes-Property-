@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "User property inquiry details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the inquirer" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "phone": { "type": "string", "description": "Contact number" },
+        "message": { "type": "string", "description": "Inquiry message" },
+        "propertyTitle": { "type": "string", "description": "Optionally linked property" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of inquiry" },
+        "userId": { "type": "string", "description": "Authenticated user ID if available" }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile with roles",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "client"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate property details",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "price": { "type": "string" },
+        "image": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "sqft": { "type": "string" },
+        "beds": { "type": "number" },
+        "baths": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "location", "price", "image", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of visitor inquiries"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and permissions"
+    },
+    "/properties/{propertyId}": {
+      "schema": "Property",
+      "description": "List of available properties"
+    }
+  }
+}
